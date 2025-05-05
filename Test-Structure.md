@@ -1,8 +1,8 @@
 Before you remove the scaffold tests, let's learn from those files first. This is the basic way of writing Cucumber tests.
 Note: Naming convention depends on your preference
 
-Open one of the scaffold feature files.
-Feature is the name of the suite. Only one Feature should be in a single feature file.
+1. Open one of the scaffold feature files.
+2> . Feature is the name of the suite. Only one Feature should be in a single feature file.
 Scenario is the name of the test case. There can be multiple Scenarios in a single feature file.
 The @test-some-suite and @test-some-number are tags. We use those tags to call the test we want to run. It should always be placed on top of Feature or Scenario. You can use multiple tags in a single Feature or Scenario. This is useful for tagging, for example, ```@smoke`` tests, every feature or scenario that has @smoke test will run.
 Make sure to group your tests for a page in a single Feature file. For example Login tests should be inside a LoginPage.feature file, while registrations tests in the RegistrationPage.feature file.
