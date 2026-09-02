@@ -1,0 +1,44 @@
+# Reports and Session Replay
+
+Every automated run finishes into **one report**, whatever triggered it — the run bar, the CLI, a [schedule](Integrations), or [MCP](MCP-Integration). Reports work the same for Playwright and Cucumber.
+
+## The reports list
+
+`/reports` shows every run for the project, newest first, with an overall pass rate and a trend strip. A run that failed at least once but ended green is flagged **flaky** here without loading the report — see [[Retrying Flaky Tests|Retrying-Flaky-Tests]].
+
+## The report page
+
+- **Header** — pass/fail, when, who started it, browser, and how many runners / workers.
+- **Run logs** — the raw stdout of the run, collapsed by default.
+- **Per feature / spec** — each suite with its pass/fail state and source file.
+- **Per scenario / test** — expand to see every step with its result and duration. Cucumber shows the Gherkin keyword (`Given` / `When` / `Then`); Playwright shows the `plumStep` labels.
+- A scenario that failed then passed on retry is marked **flaky** so it doesn't hide in a green run.
+
+**Export** a report as CSV or as JSON from the report page.
+
+## Session replay
+
+Plum records the **page itself** as the test runs — the DOM at every moment via [rrweb](https://github.com/rrweb-io/rrweb), not a screen capture. Open a scenario's **Replay** to:
+
+- **Scrub the timeline**, or click a step in the left **step rail** to jump straight to that moment.
+- Play at **0.5× / 1× / 2×**.
+- See the exact browser state at a failed step.
+
+Multiple tabs and multiple parallel workers are each recorded and selectable. Recording is wired into the scaffold (`fixtures/plum.ts` for Playwright, `utils/` for Cucumber) — leave those files alone and every run gets replay for free.
+
+## The element inspector
+
+Inside a replay, turn on **Inspect element** and click anything on the recorded page. Plum shows:
+
+- the element's markup, and
+- a **ranked list of locators** — `data-test`, role + name, CSS path, XPath — with the sturdiest one marked **recommended**, in Playwright's own order of preference.
+
+Copy a locator straight into a step. There's also a **DOM** tab to search the recorded DOM by text, CSS selector or XPath.
+
+## Live runs
+
+While a run is still going, open it from the run bar to watch the browser viewport stream next to the test output as it prints. Cancel a run from here without waiting for a timeout.
+
+## Retention
+
+Old reports are pruned on a schedule (report retention runs on the server). Reports are **not** included in a [[backup|Backup]] by default because of their size — enable "Include reports" in Settings → Backup, or `pg_dump` the Postgres volume, to keep report history.

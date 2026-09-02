@@ -1,0 +1,61 @@
+# Projects
+
+One Plum server hosts one **organisation** and many **projects**. A project is a self-contained unit: its own tests folder, its own members, its own reports, schedules and integrations.
+
+## The framework choice
+
+Each project picks **Playwright or Cucumber** when it is created, from a picker on the create form. **This choice is permanent.** The scaffold, the run command and the report format all depend on it, so there is no update path — to use the other framework, create another project. The Settings → Project page shows the framework as a read-only field.
+
+- New projects default to the framework chosen at `plum server start` (Playwright unless changed).
+- Existing projects that predate the split are treated as Cucumber.
+
+## Creating, switching, deleting
+
+- **Create** — Settings → Project → New project (owner only). Give it a name and pick a framework. Plum derives a URL-safe `slug` from the name once; the slug never changes afterwards. The server immediately scaffolds `projects/<slug>/tests/`.
+- **Switch** — the project picker in the top nav. Members see only the projects they belong to; the owner sees all.
+- **Delete** — Settings → Project (owner only). Removes the project, its members, its reports and the `projects/<slug>/` folder. Users are account-level and untouched. You cannot delete the last project.
+
+## On-disk layout
+
+```
+<instance>/
+  projects/
+    <slug>/
+      tests/               the project's test folder (see Writing Tests)
+        package.json        this project's own dependencies
+        playwright.config.ts | cucumber.js
+        specs/ | features/ + step_definitions/
+        pages/
+        .env
+  reports/
+    screenshots/
+  docker-compose.yml
+  .plum-server.json
+```
+
+The `tests/` folder is exactly what a standalone `plum init` produces, so you can develop it in isolation and it drops straight into a server project.
+
+## Project settings
+
+Settings → Project (owner, or an admin assigned to the project):
+
+| Field | What it does |
+| --- | --- |
+| **Name / Logo URL / Timezone** | Identity shown across the UI. The timezone is what schedule cron expressions fire on. |
+| **Test framework** | Read-only. Fixed at creation. |
+| **Tests folder** | Where tests live inside `projects/<slug>/`. Default `tests`; set e.g. `apps/web/e2e` when your repo nests them deeper. Resolved relative to the project folder so it works wherever you initialise Git. |
+| **Max retries** | Auto-retry failed scenarios. See [[Retrying Flaky Tests|Retrying-Flaky-Tests]]. |
+| **Default homepage** | Which page members land on: Automated Tests or Test Repository. |
+| **Use as manual repository only** | Hides Automated Tests, Reports, Scheduled and the run bar. The [[Test Repository|Test-Repository]] becomes the homepage. Good for a project that only tracks manual QA. |
+
+## Re-creating a tests folder
+
+```bash
+plum project init "<project name>"
+```
+
+Only re-creates a `projects/<slug>/tests/` folder that went missing. It does not touch an existing one.
+
+## Membership
+
+Add people from Settings → Users (owner). Each non-owner is assigned to specific projects with a role — see [[Roles and Access|Roles-and-Access]].
