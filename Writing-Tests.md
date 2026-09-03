@@ -194,6 +194,30 @@ export const test = base.extend<{ login: LoginPage }>({
 
 ---
 
+## `plum check`
+
+Run it in a tests folder, or the folder above one:
+
+```bash
+plum check
+```
+
+It asks each runner to list your tests, then reports what neither runner will:
+
+- **Duplicate ids.** A repeated `@TC-001` cannot be told apart in a report, links whichever case it finds in the repository, and runs both tests when you ask for either. Playwright rejects a duplicate test *title* on its own; a duplicate tag it does not care about.
+- **Untagged tests.** A test with no id tag cannot be run or linked on its own.
+- **Files the runner could not read.** A syntax error, a bad import, or a duplicate title in one file stops Playwright listing anything at all, which is also what leaves the Automated Tests page empty.
+
+Labels are left alone: `@smoke`, `@slow` and the like are meant to repeat, and only id-shaped tags have to be unique. A `Scenario Outline` counts once, not once per row.
+
+It exits non-zero when it finds something, so it fits a pre-commit hook or a CI step:
+
+```json
+"lint-staged": { "**/*.{ts,feature}": "plum check" }
+```
+
+---
+
 ## `plum create-test`
 
 Scaffolds a new test in the current project's framework:
