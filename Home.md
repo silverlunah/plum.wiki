@@ -22,7 +22,7 @@ Each project picks **Playwright or Cucumber** when it is created, and that choic
 
 | Guide | What it covers |
 | --- | --- |
-| [[Writing Tests\|Writing-Tests]] | The scaffold, `plumStep`, page objects (optional), `plum create-test` / `create-step` |
+| [[Writing Tests\|Writing-Tests]] | The scaffold, `test.step`, page objects (optional), `plum create-test` / `create-step` |
 | [[Running Tests Locally\|Running-Tests-Locally]] | `npx playwright test` / `npx cucumber-js`, tags, workers, browsers, debugging |
 | [[Migrating an Existing Repo\|Migrating-an-Existing-Repo]] | Adopting a Playwright or Cucumber repo you already have, `plum migrate` |
 | [[Projects]] | One organisation, many projects, the framework choice, on-disk layout, tests folder |

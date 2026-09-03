@@ -79,7 +79,7 @@ Use Playwright's own `test.step` and the report shows a row per step:
 await test.step('open the store', async () => { await page.goto('/'); });
 ```
 
-`plumStep` from the fixture does the same thing and additionally marks the replay timeline, so the step rail can scrub to each step. Native steps are enough for the report; `plumStep` is worth it where you want replay scrubbing.
+Plum reads them through a reporter of its own, which it adds to the run itself, so your specs need nothing but `test.step` — including the ones you put in a `beforeEach`, which Playwright's JSON report leaves out.
 
 ---
 

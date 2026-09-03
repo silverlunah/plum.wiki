@@ -97,7 +97,7 @@ projects/<slug>/tests/
   specs/                 *.spec.ts test files
   pages/                 page objects (optional)
   fixtures/pages.ts      your page-object fixtures
-  fixtures/plum.ts       session recording + plumStep — Plum's, leave it alone
+  fixtures/plum.ts       session recording — Plum's, leave it alone
   .env                   BASE_URL, IS_HEADLESS
   package.json           this project's own dependencies
 ```
@@ -108,21 +108,21 @@ projects/<slug>/tests/
 import { test } from '../fixtures/pages';
 
 test.describe('Demo Sauce Login', { tag: '@TS-001' }, () => {
-  test.describe.configure({ mode: 'parallel' });
-
   test('User can log in with valid credentials', { tag: '@TC-001' },
-    async ({ login, homepage, plumStep }) => {
-      await plumStep('I enter "standard_user" in username field', () =>
+    async ({ login, homepage }) => {
+      await test.step('I enter "standard_user" in username field', () =>
         login.iEnterUsername('standard_user'));
-      await plumStep('I click on the login button', () =>
+      await test.step('I click on the login button', () =>
         login.iClickOnTheLoginButton());
-      await plumStep('I should be navigated to the products page', () =>
+      await test.step('I should be navigated to the products page', () =>
         homepage.iShouldBeNavigatedToTheProductsPage());
     });
 });
 ```
 
-**`plumStep(name, fn)`** is Plum's own fixture. It records the step boundary so the [report step rail and session replay](Reports-and-Session-Replay) have something to show and scrub to; it returns its callback's value like `test.step` does. Without it a Playwright run still passes/fails correctly, it just has no per-step breakdown. Cucumber gets its steps from Gherkin, so there is no `plumStep` there.
+**`test.step(name, fn)`** is Playwright's own, nothing of Plum's. Each one becomes a row in the [report step rail](Reports-and-Session-Replay) that the session replay can scrub to, including steps you put in a `beforeEach`. Without any, a run still passes or fails correctly, it just has no per-step breakdown. Cucumber gets its steps from Gherkin instead.
+
+Tests inside one file are spread across workers by `fullyParallel: true`, which the scaffolded config already sets, so nothing needs adding per spec. They therefore run in any order in separate browsers and must not depend on one another.
 
 **Page objects** are instance classes taking a `Page`:
 

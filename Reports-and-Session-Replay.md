@@ -11,7 +11,7 @@ Every automated run finishes into **one report**, whatever triggered it — the 
 - **Header** — pass/fail, when, who started it, browser, and how many runners / workers.
 - **Run logs** — the raw stdout of the run, collapsed by default.
 - **Per feature / spec** — each suite with its pass/fail state and source file.
-- **Per scenario / test** — expand to see every step with its result and duration. Cucumber shows the Gherkin keyword (`Given` / `When` / `Then`); Playwright shows the `plumStep` labels.
+- **Per scenario / test** — expand to see every step with its result and duration. Cucumber shows the Gherkin keyword (`Given` / `When` / `Then`); Playwright shows the `test.step` labels.
 - A scenario that failed then passed on retry is marked **flaky** so it doesn't hide in a green run.
 
 **Export** a report as CSV or as JSON from the report page.
