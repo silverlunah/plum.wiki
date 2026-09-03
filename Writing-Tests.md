@@ -151,6 +151,8 @@ test.describe('Demo Sauce Login', { tag: '@TS-001' }, () => {
 
 **`test.step(name, fn)`** is Playwright's own, nothing of Plum's. Each one becomes a row in the [report step rail](Reports-and-Session-Replay) that the session replay can scrub to, including steps you put in a `beforeEach`. Without any, a run still passes or fails correctly, it just has no per-step breakdown. Cucumber gets its steps from Gherkin instead.
 
+They are also read straight from the spec, so **Automated Tests** lists a test's steps before it has ever run. A step whose name is interpolated shows the expression in angle brackets — `I enter "<username>" in username field` — the same way a Scenario Outline's placeholders do.
+
 Tests inside one file are spread across workers by `fullyParallel: true`, which the scaffolded config already sets, so nothing needs adding per spec. They therefore run in any order in separate browsers and must not depend on one another.
 
 **Page objects** are instance classes taking a `Page`:
