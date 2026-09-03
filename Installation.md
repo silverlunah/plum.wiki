@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- **[Node.js](https://nodejs.org) 20.12+** (22 LTS recommended). Needed for everything.
+- **[Node.js](https://nodejs.org) 22.22.1+**. Needed for everything.
 - **[Docker](https://www.docker.com)** — only for the web UI / server stack. Writing tests and running [runner nodes](Setting-Up-Nodes) need neither Docker nor the server.
 
 ## Install the CLI

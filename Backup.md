@@ -4,10 +4,11 @@ Plum can export the whole instance to a single JSON file, on demand or on a sche
 
 ## What's in a backup
 
-- Projects and their settings
+- Every project, with its settings, its framework, and who is a member of it
 - Test suites, cases and steps
 - Test runs and recorded manual results
-- Users (without password hashes' usefulness for a different install — they're carried but tied to the same accounts) and runner definitions (without the live node token)
+- Users, including their password hashes, so people can sign in again after a restore
+- Runner definitions, without the live node token — nodes re-issue one on the next `plum node start`
 - Schedules (cron jobs)
 
 **Not included by default:** reports and their session recordings — they're large. Tick **"Include reports & recordings"** to add them, or `pg_dump` the Postgres volume for a full physical backup.
@@ -17,7 +18,11 @@ Plum can export the whole instance to a single JSON file, on demand or on a sche
 ## On demand
 
 - **Download** — get the JSON file now.
-- **Import** — restore from a file. Existing records are **overwritten** (matched by ID); cron jobs are re-scheduled after import.
+- **Import** — restore from a file. Existing records are **overwritten**; cron jobs are re-scheduled after import.
+
+A restore matches what it already has rather than trusting the ids in the file: projects by slug, suites and cases by their `TS-`/`TC-` display id within that project, users by email. So a file restores cleanly into the instance it came from *and* into a fresh one, and a project in the file that this instance doesn't have is created (keeping its framework). Test cases keep their display ids, and the counters that issue the next one come across too, so nothing is handed a number that is already taken.
+
+A file written before Plum understood more than one project carries no project information, so everything in it restores into your first project. Re-download a backup after upgrading to get one that keeps its projects apart.
 
 ## Scheduled to S3
 

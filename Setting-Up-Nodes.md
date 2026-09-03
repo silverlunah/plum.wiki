@@ -2,7 +2,7 @@
 
 A **runner node** runs test jobs on a machine other than the server. The server has a built-in runner, so nodes are optional; add them to spread load, to run on Windows, to sit closer to a staging environment, or to give the big suites a beefier box.
 
-Nodes are **bare `node` processes**, not Docker containers. A node needs Node.js and (the first time) will install Playwright browsers, nothing else.
+Nodes are **bare `node` processes**, not Docker containers. A node needs Node.js 22.22.1+ and (the first time) will install Playwright browsers, nothing else.
 
 ## How it works
 
