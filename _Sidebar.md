@@ -9,6 +9,7 @@
 - [[Writing Tests|Writing-Tests]]
 - [[Running Tests Locally|Running-Tests-Locally]]
 - [[Projects]]
+- [[Migrating an Existing Repo|Migrating-an-Existing-Repo]]
 
 **Platform**
 - [[Roles and Access|Roles-and-Access]]
