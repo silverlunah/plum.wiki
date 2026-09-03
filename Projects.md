@@ -27,8 +27,10 @@ Each project picks **Playwright or Cucumber** when it is created, from a picker 
         specs/ | features/ + step_definitions/
         pages/
         .env
-  reports/
-    screenshots/
+  data/                  everything that must survive a rebuild
+    .plum-jwt-secret     signs sessions: losing it logs everyone out
+    .plum-node-secret    what a node presents to register
+    reports/             raw runner output, deleted once ingested
   docker-compose.yml
   .plum-server.json
 ```

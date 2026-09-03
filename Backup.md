@@ -12,6 +12,8 @@ Plum can export the whole instance to a single JSON file, on demand or on a sche
 
 **Not included by default:** reports and their session recordings — they're large. Tick **"Include reports & recordings"** to add them, or `pg_dump` the Postgres volume for a full physical backup.
 
+**Also keep the `data/` folder** beside `docker-compose.yml`. It holds `.plum-jwt-secret` and `.plum-node-secret`, and neither is in the database dump. Lose the first and every session is invalidated on the next start; lose the second and nodes can no longer re-register. Both are regenerated silently, so a restore that skips `data/` looks fine until people are logged out.
+
 ## On demand
 
 - **Download** — get the JSON file now.

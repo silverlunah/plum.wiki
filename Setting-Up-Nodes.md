@@ -13,7 +13,7 @@ Nodes are **bare `node` processes**, not Docker containers. A node needs Node.js
 
 ## The registration secret
 
-Every node must present `PLUM_NODE_SECRET` to register or to be controlled. Find it in **Settings → Runners → Registration secret** (owner only), or Plum prints it after `plum server start`. Regenerating it from that page invalidates every node's current secret; Plum pushes the new one to reachable nodes and names the ones it couldn't reach.
+Every node must present `PLUM_NODE_SECRET` to register or to be controlled. Find it in **Settings → Runners → Registration secret** (owner only), or Plum prints it after `plum server start`. On the server host it lives in `data/.plum-node-secret`, which is where a co-located `plum node start` reads it from automatically. Regenerating it from that page invalidates every node's current secret; Plum pushes the new one to reachable nodes and names the ones it couldn't reach.
 
 ## Registering a node
 
