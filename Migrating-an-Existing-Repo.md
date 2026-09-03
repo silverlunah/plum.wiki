@@ -16,29 +16,41 @@ Without `--write` nothing is touched. With it, Plum applies only the mechanical 
 
 ## Put the repo where Plum can see it
 
-Plum bind-mounts one tree into its container: `projects/`. Your tests have to live under it.
+Plum bind-mounts one tree into its container: `projects/`. Your tests have to live under it, and the order matters.
+
+**1. Create the project in Plum first.** Settings → Projects, or the first-run setup. That gives you `projects/<slug>/` with a scaffolded `tests/` folder.
+
+**2. Delete that scaffolded `tests/` folder.** You are bringing your own.
+
+**3. Clone your repo one level inside `projects/<slug>/`:**
 
 ```
 plum/
 └─ projects/
-   └─ <slug>/          ← your repo, cloned here
-      ├─ package.json
-      ├─ apps/…
-      └─ e2e/          ← your tests
+   └─ <slug>/
+      └─ app/              ← your repo, cloned here
+         ├─ package.json
+         ├─ playwright.config.ts
+         └─ tests/
 ```
 
-Then set **Settings → Project → Tests folder** to the subpath (`e2e`). It is always relative to `projects/<slug>/`; absolute paths and `..` are rejected. A project with a custom tests folder is never scaffolded, so your layout is left alone.
+The extra level is required, not stylistic. The folder you point Plum at has to be the one holding your runner config, and that setting cannot be `.`: an empty value or `.` falls back to `tests`. So a repo whose config sits at its own root has to live one level down.
 
-Nesting is fine. A monorepo works, and dependency resolution walks up, so a root `node_modules` is found from a nested tests folder. If your tests folder has no `package.json` of its own, Plum uses what the repo above installed.
+**4. Set Settings → Project → Tests folder** to that subpath (`app` above). It is always relative to `projects/<slug>/`; absolute paths and `..` are rejected. A project with a custom tests folder is never scaffolded.
+
+**5. Restart once** so Plum fills in the recording files it needs.
+
+Nesting deeper is fine. A monorepo works, and dependency resolution walks up, so a root `node_modules` is found from a nested tests folder. If your tests folder has no `package.json` of its own, Plum uses what the repo above installed.
 
 ---
 
 ## What Plum does for you
 
-- **Results.** The report format is passed on the command line (`--reporter=list,json` for Playwright, `--format json:…` for Cucumber). Your config needs no reporter entry.
-- **Browsers.** `--project` is only passed when your config declares a project by that name, so a config with `Desktop Chrome` or no projects at all still runs.
+- **Results.** The report format is passed on the command line, so your config needs no reporter entry. A Plum run uses Plum's reporters, which means another reporter declared in your config is not written during one; your own `npx playwright test` is unaffected.
+- **Browsers.** `--project` is only passed when your config declares a project by that name, so a config naming `Desktop Chrome`, or declaring none at all, still runs.
+- **Your runner version.** Browser builds are tied to it and the image ships only Plum's, so if your repo pins a different version Plum downloads the browsers that version needs on the first run. Expect that run to take a couple of minutes; later runs reuse them. You do not have to match Plum's version.
 - **Dependencies.** Installed from your tests folder's `package.json` before a run, or inherited from the repo root.
-- **Recording files.** `plum server restart` fills in the session-recording files your framework needs and nothing else: `fixtures/plum.ts` for Playwright, `utils/browser.ts` and `utils/hooks.ts` for Cucumber. Existing files are never overwritten, and `package.json` / `tsconfig.json` are skipped when the repo above already declares them.
+- **Recording files.** The restart in step 5 fills in the session-recording files your framework needs and nothing else. Existing files are never overwritten; `package.json`, `tsconfig.json` and your runner config are skipped when the tree above already provides them. Plum will not scaffold over a folder that already contains tests.
 
 ---
 
@@ -121,15 +133,17 @@ Scenario: User can log in
 
 | | Playwright | Cucumber |
 |---|---|---|
-| clone under `projects/<slug>/` | yes | yes |
-| set the tests folder in Settings | yes | yes |
+| create the project in Plum, delete its scaffolded `tests/` | yes | yes |
+| clone your repo one level inside `projects/<slug>/` | yes | yes |
+| set the tests folder to the folder holding your config | yes | yes |
 | restart once so Plum adds its files | yes | yes |
 | reporter / format in your config | not needed | not needed |
 | browser project names | not needed | not needed |
+| match Plum’s runner version | not needed | not needed |
 | import `test` from the fixture | **one line per file, or one line total** | n/a |
 | load the hooks in your config | n/a | **one line** |
 | read `BROWSER` in your launch code | n/a | if you want the picker to work |
 | `retry: 0` | n/a | recommended |
 | tags | only for Test Repository linking | only for Test Repository linking |
 
-Run `plum migrate` at any point to see where you stand.
+Run `plum migrate` at any point to see where you stand. It checks every row above.
