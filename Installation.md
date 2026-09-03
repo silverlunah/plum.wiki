@@ -22,10 +22,11 @@ Good for a solo developer or a first look. You get the test scaffold, the runner
 ```bash
 mkdir my-tests && cd my-tests
 plum init          # choose Playwright or Cucumber
+cd tests
 npx playwright test          # a Cucumber project uses: npx cucumber-js
 ```
 
-`plum init` scaffolds `tests/`, installs the runner, and downloads browsers, so the example tests run straight away. The folder it produces is the **same layout** a project has on the server, so it drops into `projects/<slug>/tests/` later if you add the UI. See [[Writing Tests|Writing-Tests]] and [[Running Tests Locally|Running-Tests-Locally]].
+`plum init` scaffolds `tests/`, installs the runner, and downloads browsers, so the example tests run straight away. Run the runner from `tests/`: that is where its config lives, and from the folder above it Playwright finds the specs without the config and stops with "did not expect test.describe() to be called here". The folder it produces is the **same layout** a project has on the server, so it drops into `projects/<slug>/tests/` later if you add the UI. See [[Writing Tests|Writing-Tests]] and [[Running Tests Locally|Running-Tests-Locally]].
 
 `plum init` accepts `--framework playwright|cucumber` to skip the prompt.
 
