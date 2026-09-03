@@ -2,7 +2,7 @@
 
 You already have a Playwright or Cucumber suite. You do not need to rewrite it, restructure it, or move your specs into a Plum scaffold.
 
-Plum handles the rest itself: the report format, browser project names, dependencies, and the browsers your own runner version needs. What is left is one line for Playwright and one for Cucumber, both below.
+Plum handles the rest itself: the report format, the step reporter, browser project names, dependencies, and the browsers your own runner version needs. What is left is one line for Playwright and one for Cucumber, both below, and both only for session replay — reports and per-step timings need nothing from your code. [[Writing Tests|Writing-Tests]] lists exactly what Plum asks of a test and what it does not.
 
 ---
 

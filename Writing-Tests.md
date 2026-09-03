@@ -2,6 +2,22 @@
 
 A project runs on **one** framework, chosen at creation ([[Projects]]). The scaffold, the folder layout and the way you write a test all follow from it.
 
+## How much of this is Plum's
+
+Almost none of it. Tests are ordinary Playwright and Cucumber: steps are `test.step` and Gherkin, page objects and fixtures are your own, the runner config is yours. A spec that imports nothing of Plum's still produces a full report with a row and a duration per step, because the report format and the step reporter are passed on the command line rather than required of your code.
+
+**Session replay** is the one feature that costs a line, because the recorder has to be injected into a page before it loads:
+
+- **Playwright** — take `test` from `fixtures/pages.ts` instead of `@playwright/test`. That one import is the whole cost; `expect`, `Page`, `test.step`, fixtures and projects are all unchanged. Import from `@playwright/test` anyway and the tests still run and still report, they just have no replay.
+- **Cucumber** — keep `utils/hooks.ts` in your config's `require` list. Those hooks open the browser for each scenario, so a suite that opens its own hands that job over.
+
+Two conventions sit on top of the frameworks' own:
+
+- A tag is an **id**, so it has to be unique — see [Tags](#tags) below.
+- Cucumber's `retry` stays **0**. Cucumber reports only the final attempt of a retry, so an internal one hides the earlier attempts; Plum re-runs failed scenarios itself instead, using the project's max-retries setting.
+
+Nothing else is Plum's. If you are bringing an existing suite, [[Migrating an Existing Repo|Migrating-an-Existing-Repo]] covers the same ground from the other direction.
+
 ## The `.env`
 
 Every test folder has a `.env` (copied from `.env.example`):
