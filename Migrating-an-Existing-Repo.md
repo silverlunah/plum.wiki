@@ -2,15 +2,7 @@
 
 You already have a Playwright or Cucumber suite. You do not need to rewrite it, restructure it, or move your specs into a Plum scaffold.
 
-Run `plum migrate` and it tells you what is left.
-
-```bash
-plum migrate                 # inspect ./tests, or the current folder
-plum migrate path/to/e2e     # inspect a specific folder
-plum migrate path/to/e2e --write
-```
-
-Without `--write` nothing is touched. With it, Plum applies only the mechanical parts and tells you to check `git diff` before committing.
+Plum handles the rest itself: the report format, browser project names, dependencies, and the browsers your own runner version needs. What is left is one line for Playwright and one for Cucumber, both below.
 
 ---
 
@@ -58,7 +50,7 @@ Nesting deeper is fine. A monorepo works, and dependency resolution walks up, so
 
 Session replay needs `test` to come from Plum's fixture, because overriding the browser context is the only way to inject the recorder. Everything else stays vanilla: `expect`, `Page`, `Locator`, `test.step`, `test.describe`, your own fixtures, your config.
 
-**If your specs import `@playwright/test` directly,** `plum migrate --write` rewrites them:
+**If your specs import `@playwright/test` directly,** change the import in each one:
 
 ```diff
 - import { test, expect } from '@playwright/test';
@@ -66,7 +58,7 @@ Session replay needs `test` to come from Plum's fixture, because overriding the 
 + import { test } from '../fixtures/plum';
 ```
 
-It handles member splitting, aliases (`test as pwTest`), nested folders, and is idempotent. Anything it cannot parse safely (a namespace import, `require()`) is reported rather than guessed at.
+`expect`, `Page`, `Locator` and everything else keep coming from `@playwright/test`. Only `test` moves.
 
 **If you already have your own fixtures**, which most mature repos do, do not rewrite your specs. Change the base of your own fixture file, one line, and every spec keeps its current import:
 
@@ -77,7 +69,7 @@ It handles member splitting, aliases (`test as pwTest`), nested folders, and is 
   export const test = base.extend<{ login: LoginPage }>({ … });
 ```
 
-`plum migrate` detects which of the two cases you are in and tells you.
+Check which case you are in before editing anything: if your specs import `test` from a local module, that module is the only file to change.
 
 ### Steps
 
@@ -93,9 +85,24 @@ await test.step('open the store', async () => { await page.goto('/'); });
 
 ## Cucumber: the config edits
 
+Cucumber runs with no config file at all, on its defaults. If your repo has none and you want session replay, create one, because only a config can load the recording hooks:
+
+```js
+// cucumber.js
+module.exports = {
+  default: {
+    requireModule: ['ts-node/register'],
+    require: ['features/**/*.js', 'utils/hooks.ts']
+  }
+};
+```
+
+That needs `ts-node` and `typescript` in your devDependencies, since the hooks are TypeScript.
+
+
 Cucumber has no fixture equivalent, so recording is wired through hooks, which your `cucumber.js` has to load.
 
-1. **Require the hooks.** `plum migrate --write` copies `utils/hooks.ts` and `utils/browser.ts` in, but only your config can load them:
+1. **Require the hooks.** Plum puts `utils/hooks.ts` and `utils/browser.ts` in your tests folder on restart, but only your config can load them:
 
    ```diff
    - require: ['steps/**/*.ts'],
@@ -146,4 +153,4 @@ Scenario: User can log in
 | `retry: 0` | n/a | recommended |
 | tags | only for Test Repository linking | only for Test Repository linking |
 
-Run `plum migrate` at any point to see where you stand. It checks every row above.
+If a run comes back with no scenarios, check the run log first: it names the reason.
