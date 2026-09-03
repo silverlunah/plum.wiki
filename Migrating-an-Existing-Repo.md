@@ -102,12 +102,14 @@ That needs `ts-node` and `typescript` in your devDependencies, since the hooks a
 
 Cucumber has no fixture equivalent, so recording is wired through hooks, which your `cucumber.js` has to load.
 
-1. **Require the hooks.** Plum puts `utils/hooks.ts` and `utils/browser.ts` in your tests folder on restart, but only your config can load them:
+1. **Require the hooks.** Plum puts `utils/hooks.ts`, `utils/recorder.ts` and `utils/world.ts` in your tests folder on restart, but only your config can load them:
 
    ```diff
    - require: ['steps/**/*.ts'],
    + require: ['steps/**/*.ts', 'utils/hooks.ts'],
    ```
+
+   Plum's `Before` hook opens a recorded browser and assigns it onto whatever World your scenarios already use, so `this.page`, `this.context` and `this.browser` are available in your steps without giving up a World of your own. If you already open a browser yourself, drop that hook and use Plum's, or nothing gets recorded. `utils/world.ts` is only needed if you want the types; it is yours to edit.
 
 2. **Honour the browser choice.** Plum passes the selected browser as `BROWSER`. If your launch code hardcodes `chromium.launch()`, the picker in the UI does nothing, whatever the report says. Read it:
 

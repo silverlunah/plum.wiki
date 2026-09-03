@@ -35,7 +35,10 @@ projects/<slug>/tests/
   features/              Gherkin .feature files
   step_definitions/      TypeScript step implementations
   pages/                 page objects (optional)
-  utils/                 browser setup, hooks, helpers — Plum's recording lives here
+  utils/world.ts         the World: your per-scenario state, and the browser
+  utils/hooks.ts         Before / BeforeStep / After — Plum's, leave it alone
+  utils/recorder.ts      session recording — Plum's, leave it alone
+  utils/constants.ts     yours: shared users, selectors, copy
   .env                   BASE_URL, IS_HEADLESS
   package.json           this project's own dependencies
 ```
@@ -56,32 +59,58 @@ Feature: Demo Sauce Login
     Then I should be navigated to the products page
 ```
 
-**Step definitions** map each line to code. Keep them thin:
+**Step definitions** map each line to code. Keep them thin, and declare them with
+`function` rather than an arrow so `this` is the scenario's World:
 
 ```ts
 import { When } from '@cucumber/cucumber';
 import { LoginPage } from '../pages/LoginPage';
+import { PlumWorld } from '../utils/world';
 
-When('I enter {string} in username field', async (username: string) => {
-  await LoginPage.iEnterUsername(username);
+When('I enter {string} in username field', async function (this: PlumWorld, username: string) {
+  await new LoginPage(this.page).iEnterUsername(username);
 });
 ```
 
 Steps are re-usable across every feature file — don't duplicate them. Files can be named anything inside `step_definitions/`.
 
-**Page objects** hold the messy browser code. The scaffold's are static and drive the shared page via `page()`:
+**The World** is Cucumber's per-scenario state, set up in `utils/world.ts` with
+`setWorldConstructor`. Every step runs with `this` bound to a fresh one, so
+`this.page` is that scenario's own page and nothing leaks between scenarios
+running in parallel. Put your own state on it — a signed-in user, an API client,
+data one step hands to the next:
 
 ```ts
-import { page } from '../utils/browser';
+export class PlumWorld extends World {
+  page!: Page;
+  orderId?: string;      // yours
+}
+```
+
+An arrow function has no `this`, so a step written as `async () => {}` cannot reach it.
+
+**Page objects** hold the messy browser code, and take the page they act on:
+
+```ts
+import { Page } from '@playwright/test';
 
 export class LoginPage {
-  static async iEnterUsername(username: string) {
-    await page().fill('#user-name', username);
+  constructor(private readonly page: Page) {}
+
+  async iEnterUsername(username: string) {
+    await this.page.fill('#user-name', username);
   }
 }
 ```
 
-**`utils/`** — `browser.ts` owns the browser and the [session recording](Reports-and-Session-Replay); `hooks.ts` wires Cucumber's `Before` / `BeforeStep` / `After` to it. Leave the Plum-owned parts of `hooks.ts` alone; add your own hooks below them. `constants.ts` / `utils.ts` are yours to edit or delete.
+**`utils/`** — `world.ts` opens the browser and holds your state; `recorder.ts` is
+the [session recording](Reports-and-Session-Replay) and `hooks.ts` wires Cucumber's
+`Before` / `BeforeStep` / `After` to it. Those last two are Plum's: leave them as
+they are and add your own hooks below the marked line in `hooks.ts`. `constants.ts`
+is yours.
+
+The World sets `baseURL` on the browser context from `BASE_URL`, so a page object
+can navigate with a relative path: `this.page.goto('/')`.
 
 ### `plum create-step`
 
