@@ -1,4 +1,4 @@
-# MCP Integration
+# API & MCP
 
 Plum ships an [MCP](https://modelcontextprotocol.io) server built into the backend, over **Streamable HTTP**. Any MCP-compatible AI client — Claude Desktop, Claude Code, Cursor, and others — can connect and drive the whole loop: author test cases, trigger runs, and read back reports, replays and logs.
 
@@ -8,14 +8,16 @@ There are two ways to authenticate:
 
 | Key | Acts as | Scope |
 | --- | --- | --- |
-| **Per-member key** (Settings → MCP) | the member who created it, with that member's role | the project it was created in |
+| **Per-member key** (Settings → API & MCP) | the member who created it, with that member's role | the project it was created in |
 | **`PLUM_MCP_KEY`** (server env var, for CI) | the owner | the whole instance |
+
+The same key authenticates the plain REST API, not only the MCP endpoint, so it is a full-access credential at your role level: at owner or admin it can create users, change project settings and delete suites. Treat it like your password.
 
 A member's key is personal. Regenerating it invalidates the old one immediately. Everything the agent creates or runs through a key is tagged **`<name> (MCP)`** in the [[Activity Logs|Activity-Logs]] and on the rows it touches.
 
 ## Connecting a client
 
-**Settings → MCP** shows a ready-to-paste config for your project. The shape:
+**Settings → API & MCP** shows a ready-to-paste config for your project. The shape:
 
 ```json
 {
@@ -61,3 +63,16 @@ Grouped by area:
 ## CI vs MCP
 
 For a fire-and-forget CI trigger, the plain [REST endpoint](Integrations) is simpler. Use MCP when you want an agent to reason over the results and act on them.
+
+## Using the key without an MCP client
+
+Nothing about the key is MCP-specific. The same value works as a plain API key against any Plum endpoint, which is how a CI job triggers a run:
+
+```bash
+curl -X POST https://api.plum.example.com/trigger \
+  -H "Authorization: ApiKey $PLUM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "tag": "@smoke", "browser": "chromium", "workers": 2 }'
+```
+
+See [[Integrations]] for the full CI example. For an owner-scoped instance key, set `PLUM_MCP_KEY` on the server instead of minting a personal one.

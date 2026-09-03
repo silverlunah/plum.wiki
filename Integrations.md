@@ -21,7 +21,7 @@ Each run can opt in to Discord and/or Slack from the run bar. The notification c
 
 ## Triggering a run from CI
 
-Every run is also a plain REST call. Mint a key in **Settings → MCP** (or set `PLUM_MCP_KEY` on the server for an owner-scoped CI key) and POST:
+Every run is also a plain REST call. Mint a key in **Settings → API & MCP** (or set `PLUM_MCP_KEY` on the server for an owner-scoped CI key) and POST:
 
 ```bash
 curl -X POST https://api.plum.example.com/trigger \

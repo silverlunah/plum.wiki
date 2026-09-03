@@ -17,7 +17,7 @@
 - [[Reports and Session Replay|Reports-and-Session-Replay]]
 - [[Retrying Flaky Tests|Retrying-Flaky-Tests]]
 - [[Integrations]]
-- [[MCP Integration|MCP-Integration]]
+- [[API & MCP|MCP-Integration]]
 - [[Activity Logs|Activity-Logs]]
 - [[Backup]]
 

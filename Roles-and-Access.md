@@ -35,7 +35,7 @@ Manual test results and activity entries store the person's **name as it was at 
 ## API keys
 
 - **`PLUM_MCP_KEY`** (an environment variable on the server, for CI) authenticates as the **owner**, instance-wide.
-- A **per-member MCP key** minted in Settings → MCP authenticates as that member, with that member's role, pinned to the project it was created in. See [[MCP Integration|MCP-Integration]].
+- A **per-member MCP key** minted in Settings → API & MCP authenticates as that member, with that member's role, pinned to the project it was created in. See [[MCP Integration|MCP-Integration]].
 - The **registration secret** (`PLUM_NODE_SECRET`) is not a user; it only authorises a node to register and be controlled. See [[Setting Up Nodes|Setting-Up-Nodes]].
 
 Anything created or run through a key is attributed `<name> (MCP)` in the [[Activity Logs|Activity-Logs]] and on the rows it touches.

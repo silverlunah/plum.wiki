@@ -36,7 +36,7 @@ Each project picks **Playwright or Cucumber** when it is created, and that choic
 | [[Reports and Session Replay\|Reports-and-Session-Replay]] | The report page, DOM session replay, the step rail, the element inspector, export |
 | [[Retrying Flaky Tests\|Retrying-Flaky-Tests]] | The max-retries setting, how retries work per framework, the flaky badge |
 | [[Integrations]] | Discord & Slack webhooks, the REST trigger endpoint for CI |
-| [[MCP Integration\|MCP-Integration]] | Per-member MCP keys, connecting an AI client, the tools, `(MCP)` attribution |
+| [[API & MCP\|MCP-Integration]] | Minting a key, using it for CI or an MCP client, the tools, `(MCP)` attribution |
 | [[Activity Logs\|Activity-Logs]] | The audit feed, MCP attribution, retention |
 | [[Backup]] | Instance-level database backup, the schedule, an S3-compatible target |
 
