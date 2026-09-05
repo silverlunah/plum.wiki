@@ -43,9 +43,11 @@ Each run uploads `<prefix>plum-backup-YYYY-MM-DD.json`. The last run's time and 
 
 **Restore from S3** pulls a backup already in the bucket and restores it directly — no manual download. Existing records are overwritten; cron jobs are re-scheduled.
 
-## Moving to a new server
+## Moving to a new server, or recovering a lost one
 
-1. On the old server: Settings → Backup → Download (tick *Include reports* if you want history).
-2. Stand up a fresh server (`plum server start`) and create the owner account.
-3. Settings → Backup → Import the file.
+1. On the old server (if it's still reachable): Settings → Backup → Download (tick *Include reports* if you want history).
+2. Stand up a fresh server (`plum server start`) and open the UI.
+3. On the first-run setup page, click **"Recovering a lost server? Restore from a backup instead"** and upload the file — no need to create a throwaway owner account first, this works precisely because none exists yet. It only stays open while the server has zero users; once any account exists, restoring falls back to Settings → Backup → Import, owner-only, same as normal.
 4. Re-register [runner nodes](Setting-Up-Nodes) — node tokens are not carried in a backup.
+
+Restoring from S3 still needs a logged-in owner, since the bucket/keys are typically only known to a fresh server if you re-enter them in Settings → Backup first.
