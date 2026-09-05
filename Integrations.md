@@ -6,9 +6,10 @@
 
 - **Discord Webhook URL** — from a Discord channel's *Integrations → Webhooks*.
 - **Slack Webhook URL** — from a Slack *Incoming Webhook* app.
-- **Public URL** — the base URL of this Plum instance. Used to turn a report into a clickable link in the notification, and by [runner nodes](Setting-Up-Nodes) to stream live output back. e.g. `https://plum.yourcompany.com`.
 
-Each run can opt in to Discord and/or Slack from the run bar. The notification carries the pass/fail summary and, if a Public URL is set, a link straight to the report.
+Each run can opt in to Discord and/or Slack from the run bar. The notification carries the pass/fail summary and, if this instance has a public URL configured, a link straight to the report.
+
+That public URL isn't set here — it's the same one you're asked for once, in production mode, at [`plum server start`](Setting-Up-the-Server) ("Public URL or IP of the UI"). There's no separate per-project field for it, since every project's notifications link back to the same instance.
 
 ## Scheduled runs
 
