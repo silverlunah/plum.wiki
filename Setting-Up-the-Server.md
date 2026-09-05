@@ -24,8 +24,6 @@ The wizard asks:
 
 Settings are saved to `.plum-server.json` in the instance folder, so a later `plum server start` skips the questions.
 
-The test framework isn't asked here. Your first project picks it on the setup page, in the browser, the first time you open the UI. See [[Projects]].
-
 ### The API and the UI cannot share an origin
 
 The API mounts its routers at bare paths (`/auth`, `/reports`, …) and the socket path is `/socket.io`. A single origin serving both has no way to tell them apart. `plum server start` **refuses** an api/ui pair with the same origin, or with mismatched schemes. Keep them on separate ports (the default) or separate hostnames.
