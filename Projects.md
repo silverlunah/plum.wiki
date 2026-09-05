@@ -6,7 +6,7 @@ One Plum server hosts one **organisation** and many **projects**. A project is a
 
 Each project picks **Playwright or Cucumber** when it is created, from a picker on the create form. **This choice is permanent.** The scaffold, the run command and the report format all depend on it, so there is no update path — to use the other framework, create another project. The Settings → Project page shows the framework as a read-only field.
 
-- New projects default to the framework chosen at `plum server start` (Playwright unless changed).
+- Your first project picks its framework right there on the setup page, the first time you open the UI. Every project after that defaults to whatever `plum server start --framework` set (Playwright unless you passed it), pre-selected on the create form.
 - Existing projects that predate the split are treated as Cucumber.
 
 ## Creating, switching, deleting

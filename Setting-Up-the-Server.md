@@ -18,12 +18,13 @@ All three use `restart: unless-stopped`, so the server comes back after a reboot
 
 The wizard asks:
 
-1. **Which test framework should new projects use?** Playwright or Cucumber. This only pre-selects the choice in the project-create form; each project still picks its own and it is permanent. See [[Projects]].
-2. **Where are you setting up Plum?** *Local machine* or *Production / server*.
-3. **Use the default ports (3001 / 3002)?** If yes, anything already on those ports is stopped first (the database is unaffected). If no, you pick custom ports.
-4. **(Production only) Public URL or IP of the backend, and of the UI.**
+1. **Where are you setting up Plum?** *Local machine* or *Production / server*.
+2. **Use the default ports (3001 / 3002)?** If yes, anything already on those ports is stopped first (the database is unaffected). If no, you pick custom ports.
+3. **(Production only) Public URL or IP of the backend, and of the UI.**
 
 Settings are saved to `.plum-server.json` in the instance folder, so a later `plum server start` skips the questions.
+
+The test framework isn't asked here. Your first project picks it on the setup page, in the browser, the first time you open the UI. See [[Projects]].
 
 ### The API and the UI cannot share an origin
 
@@ -38,7 +39,7 @@ The API mounts its routers at bare paths (`/auth`, `/reports`, …) and the sock
 | `plum server stop` | Stop the containers. Data is preserved. |
 | `plum server reconfig` | Re-enter the settings without starting |
 
-Flags for scripted setup: `--framework`, `--backend-port`, `--frontend-port`, `--api-url`, `--ui-url`.
+Flags for scripted setup: `--backend-port`, `--frontend-port`, `--api-url`, `--ui-url`. `--framework` also still works, but only as the pre-selected default offered when creating a *later* project (Settings → Project); it has no effect on your first project, which is chosen on the setup page itself.
 
 ## Production behind a reverse proxy
 

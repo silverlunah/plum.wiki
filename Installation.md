@@ -45,6 +45,8 @@ The setup wizard asks a few questions, brings up the Docker stack, and prints th
 
 The very first account created on a fresh server becomes the **owner** (`role: owner`) — every project, every setting, account-wide. There is exactly one owner. Everyone else is added later from **Settings → Users** as `admin` or `user`; see [[Roles and Access|Roles-and-Access]].
 
+That first-run flow also picks your first project's framework, Playwright or Cucumber, right there on the page — see [[Projects]].
+
 The `/setup` flow is only available while no users exist. Once the owner is created it 404s.
 
 ## Updating
