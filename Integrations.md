@@ -7,7 +7,7 @@
 - **Discord Webhook URL** — from a Discord channel's *Integrations → Webhooks*.
 - **Slack Webhook URL** — from a Slack *Incoming Webhook* app.
 
-Each run can opt in to Discord and/or Slack from the run bar. The notification carries the pass/fail summary.
+Each run can opt in to Discord and/or Slack from the run bar. The notification carries the project name, the pass/fail summary, the browser and the tag filter, and links back to the report when a public URL is set.
 
 ## Scheduled runs
 

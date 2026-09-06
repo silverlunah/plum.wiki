@@ -13,6 +13,7 @@ Each project picks **Playwright or Cucumber** when it is created, from a picker 
 
 - **Create** — Settings → Project → New project (owner only). Give it a name and pick a framework. Plum derives a URL-safe `slug` from the name once; the slug never changes afterwards. The server immediately scaffolds `projects/<slug>/tests/`.
 - **Switch** — the project picker in the top nav. Members see only the projects they belong to; the owner sees all.
+- **Default project** — **Settings → Account** lets each person pick which of their projects loads on sign-in. It falls back to the first reachable project if that one is later removed or deleted.
 - **Delete** — Settings → Project (owner only). Removes the project, its members, its reports and the `projects/<slug>/` folder. Users are account-level and untouched. You cannot delete the last project.
 
 ## On-disk layout

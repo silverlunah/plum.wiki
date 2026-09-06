@@ -8,11 +8,13 @@ Every automated run finishes into **one report**, whatever triggered it — the 
 
 ## The report page
 
-- **Header** — pass/fail, when, who started it, browser, and how many runners / workers.
+- **Header** — pass/fail, when, who started it, browser, how many runners / workers, and the total run time as `h:m:s`.
+- **Failures & flaky summary** — a list at the top of every failed or flaky report; click an entry to jump straight to that scenario further down the page.
 - **Run logs** — the raw stdout of the run, collapsed by default.
 - **Per feature / spec** — each suite with its pass/fail state and source file.
 - **Per scenario / test** — expand to see every step with its result and duration. Cucumber shows the Gherkin keyword (`Given` / `When` / `Then`); Playwright shows the `test.step` labels.
 - A scenario that failed then passed on retry is marked **flaky** so it doesn't hide in a green run.
+- A **back-to-top** button appears once you scroll down a long report.
 
 **Export** a report as CSV or as JSON from the report page.
 
