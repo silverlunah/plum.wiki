@@ -43,7 +43,9 @@ If password sign-in is off, `POST /auth/login` returns `403` and the login form 
 
 ## Behind a reverse proxy
 
-Plum builds the redirect URI from the incoming request, honouring `X-Forwarded-Proto` and `X-Forwarded-Host`. If your proxy doesn't set those, set **`PLUM_OAUTH_REDIRECT_URI`** in the backend environment to the exact URI you registered — see [[Setting Up the Server|Setting-Up-the-Server#plum_oauth_redirect_uri]].
+`plum server` passes your API URL to the backend, so the redirect URI is `<your API URL>/auth/google/callback` — register exactly that. If you added Google sign-in on an older version, run `plum server restart` once after updating so the backend picks the URL up.
+
+Only if you run your own `docker-compose` (not `plum server`) does Plum fall back to guessing from the request headers. In that case forward `X-Forwarded-Proto` / `X-Forwarded-Host` from your proxy, or set **`PLUM_OAUTH_REDIRECT_URI`** to the exact URI — see [[Setting Up the Server|Setting-Up-the-Server#plum_oauth_redirect_uri]].
 
 ## Backups
 

@@ -66,7 +66,7 @@ If the UI is served from an origin the backend doesn't already know, set `PLUM_A
 
 ### `PLUM_OAUTH_REDIRECT_URI`
 
-For [[Google sign-in|Roles-and-Access#sign-in-options]], the backend builds its redirect URI from the request (honouring `X-Forwarded-Proto` / `X-Forwarded-Host`). If your proxy doesn't set those headers, set `PLUM_OAUTH_REDIRECT_URI` to the exact `https://api.example.com/auth/google/callback` you registered on the Google OAuth client.
+For [[Google sign-in|Google-Sign-In]], `plum server` passes your API URL to the backend (`PLUM_API_URL`) and the redirect URI is `<API URL>/auth/google/callback`. Set `PLUM_OAUTH_REDIRECT_URI` only if you run your own `docker-compose` without `plum server` and can't forward `X-Forwarded-Proto` / `X-Forwarded-Host` from your proxy — give it the exact `https://api.example.com/auth/google/callback` registered on the OAuth client.
 
 ## Frontend base URL
 
