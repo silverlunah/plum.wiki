@@ -13,7 +13,7 @@ The rest of the run — browser, timeouts, traces, reporters — comes from the 
 - **Playwright** reports every attempt in its JSON, so Plum passes `--retries=N` straight through and lets Playwright do the retrying.
 - **Cucumber**'s legacy JSON reports only the final attempt, so Plum re-runs the failures **itself**: after a pass it scopes the next attempt to just the still-failing scenarios and folds the results together.
 
-Either way the report ends up with the same shape.
+Either way the report ends up with the same shape. When a run is split across [nodes](Setting-Up-Nodes), each node applies the same retry count to its own slice.
 
 ## In the report
 
