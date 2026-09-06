@@ -4,6 +4,7 @@ Plum can export the whole instance to a single JSON file, on demand or on a sche
 
 ## What's in a backup
 
+- The organisation name, logo and session timeout — so a restore doesn't reset them
 - Every project, with its settings, its framework, and who is a member of it
 - Test suites, cases and steps
 - Test runs and recorded manual results

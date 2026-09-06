@@ -16,8 +16,8 @@ The owner is an **implicit member of every project** — it never needs to be ad
 
 - **Automated Tests, Reports, Scheduled, Test Repository, run bar** — any member of the project.
 - **Settings → Project / Integrations / Test Cases / Activity Logs** — owner, or an admin assigned to that project.
-- **Settings → Runners / Backup, and creating or deleting projects** — owner only. An admin's reach stops at its assigned projects.
-- **Settings → Users** — the owner gets the full page (add, remove, change roles, the Organization card). An admin gets a cut-down version: the list of `user`s with a **Reset password** action, nothing else.
+- **Settings → Organization / Runners / Backup, and creating or deleting projects** — owner only. An admin's reach stops at its assigned projects.
+- **Settings → Users** — the owner gets the full page (add, remove, change roles, auto-logout). An admin gets a cut-down version: the list of `user`s with a **Reset password** action, nothing else.
 - **Recording a manual result, claiming a case in a test run** — any member.
 
 ## Per-project membership
@@ -39,12 +39,20 @@ A `user` or `admin` with no project assignments sees an empty Plum. The project 
 
 The reset generates a **random temporary password shown once**. Copy it and hand it over; the person changes it under Settings → Account after signing in. The old password stops working immediately.
 
-## Organization identity and auto-logout
+## Organization identity
 
-**Settings → Users → Organization** (owner only):
+**Settings → Organization** (owner only) holds the **name** and **logo URL** you entered when Plum was installed. Both are editable here.
 
-- **Organization name** and **Logo URL** — shown on the login screen. With no logo set, the login screen falls back to the plain Plum wordmark.
-- **Auto-logout after** — `6`, `12`, `18` or `24` hours. A session older than this is ended and the person is returned to the login screen. The limit is fixed into each session when the person signs in, so a change only affects logins made **after** it is saved.
+- The name and logo show on the **login screen**.
+- When a logo is set it also replaces the **Plum wordmark in the navbar**; with none set, both fall back to the wordmark.
+- The logo is referenced by URL — host the image yourself (a CDN, an S3 bucket); there is no upload.
+- Changing the name is safe: nothing is keyed on it, it is a display string only.
+
+Both travel with a [[backup|Backup]], so a restore keeps them.
+
+## Auto-logout
+
+**Settings → Users → Auto-logout** (owner only): `6`, `12`, `18` or `24` hours. A session older than this is ended and the person is returned to the login screen. The limit is fixed into each session when the person signs in, so a change only affects logins made **after** it is saved.
 
 ## Result history survives removal
 
