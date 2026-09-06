@@ -64,6 +64,10 @@ The socket transport falls back to long-polling, so live logs still work behind 
 
 If the UI is served from an origin the backend doesn't already know, set `PLUM_ALLOWED_ORIGINS` (comma-separated) in the environment. Compose passes it through to the backend container for both CORS and the socket handshake.
 
+### `PLUM_OAUTH_REDIRECT_URI`
+
+For [[Google sign-in|Roles-and-Access#sign-in-options]], the backend builds its redirect URI from the request (honouring `X-Forwarded-Proto` / `X-Forwarded-Host`). If your proxy doesn't set those headers, set `PLUM_OAUTH_REDIRECT_URI` to the exact `https://api.example.com/auth/google/callback` you registered on the Google OAuth client.
+
 ## Frontend base URL
 
 The UI bundle is built with a sentinel for the API URL and the entrypoint substitutes the real value on every container start from `VITE_API_URL` (which `plum server` writes into `docker-compose.override.yml`). You can change the API URL and restart without rebuilding the image.

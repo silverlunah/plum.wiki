@@ -50,6 +50,19 @@ The reset generates a **random temporary password shown once**. Copy it and hand
 
 Both travel with a [[backup|Backup]], so a restore keeps them.
 
+## Sign-in options
+
+**Settings → Users → Sign-in options** (owner only) chooses how people sign in, org-wide:
+
+- **Email & password** — the built-in form. On by default.
+- **Sign in with Google** — off until you paste a Google OAuth **client ID** and **client secret**. Copy the shown **redirect URI** into that OAuth client's authorized redirect URIs.
+
+At least one method is always on — Plum won't let you disable the last one. Both can be on at once; the login screen then shows the form and a *Sign in with Google* button.
+
+Google sign-in only works for an account an **owner has already added** under Settings → Users — the Google email must match a Plum user's email. There is no automatic account creation. The Google identity is linked to that Plum user on their first Google sign-in.
+
+The client ID and the on/off state travel with a [[backup|Backup]]; the client secret does not, so re-enter it after a restore.
+
 ## Auto-logout
 
 **Settings → Users → Auto-logout** (owner only): `6`, `12`, `18` or `24` hours. A session older than this is ended and the person is returned to the login screen. The limit is fixed into each session when the person signs in, so a change only affects logins made **after** it is saved.
