@@ -13,6 +13,7 @@
 
 **Platform**
 - [[Roles and Access|Roles-and-Access]]
+- [[Google Sign-In|Google-Sign-In]]
 - [[Test Repository|Test-Repository]]
 - [[Reports and Session Replay|Reports-and-Session-Replay]]
 - [[Retrying Flaky Tests|Retrying-Flaky-Tests]]

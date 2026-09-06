@@ -55,13 +55,9 @@ Both travel with a [[backup|Backup]], so a restore keeps them.
 **Settings → Users → Sign-in options** (owner only) chooses how people sign in, org-wide:
 
 - **Email & password** — the built-in form. On by default.
-- **Sign in with Google** — off until you paste a Google OAuth **client ID** and **client secret**. Copy the shown **redirect URI** into that OAuth client's authorized redirect URIs.
+- **Sign in with Google** — off until configured. See [[Google Sign-In|Google-Sign-In]] for the full walkthrough.
 
-At least one method is always on — Plum won't let you disable the last one. Both can be on at once; the login screen then shows the form and a *Sign in with Google* button.
-
-Google sign-in only works for an account an **owner has already added** under Settings → Users — the Google email must match a Plum user's email. There is no automatic account creation. The Google identity is linked to that Plum user on their first Google sign-in.
-
-The client ID and the on/off state travel with a [[backup|Backup]]; the client secret does not, so re-enter it after a restore.
+At least one method is always on — Plum won't let you disable the last one. Both can be on at once; the login screen then shows the form and a *Sign in with Google* button. Google sign-in only works for an account an **owner has already added** — there is no automatic account creation.
 
 ## Auto-logout
 

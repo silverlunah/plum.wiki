@@ -32,6 +32,7 @@ Each project picks **Playwright or Cucumber** when it is created, and that choic
 | Guide | What it covers |
 | --- | --- |
 | [[Roles and Access\|Roles-and-Access]] | Owner / admin / user, per-project membership, what each role can reach |
+| [[Google Sign-In\|Google-Sign-In]] | Turning on Google sign-in, the OAuth client, the redirect URI, disabling password login |
 | [[Test Repository\|Test-Repository]] | Suites and cases, structured steps, collaborative test runs, linking automation by tag |
 | [[Reports and Session Replay\|Reports-and-Session-Replay]] | The report page, DOM session replay, the step rail, the element inspector, export |
 | [[Retrying Flaky Tests\|Retrying-Flaky-Tests]] | The max-retries setting, how retries work per framework, the flaky badge |
