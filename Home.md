@@ -2,7 +2,7 @@
 
 Self-hosted QA platform for teams doing manual **and** automated testing. A full test-case repository sits alongside a ready-to-use [Playwright](https://playwright.dev) or [Cucumber](https://cucumber.io) automation environment.
 
-Each project picks **Playwright or Cucumber** when it is created, and that choice is permanent. Run tests from the CLI, the web UI, or an AI agent over MCP; track manual test runs; view session replays and export reports; schedule jobs; and get Discord / Slack notifications.
+Each project picks **Playwright or Cucumber** when it is created, and that choice is permanent. Run tests from the CLI, the web UI, or an AI agent over MCP; track manual test runs; view session replays and export reports; schedule jobs; get Discord / Slack notifications; or hand a project to a chat [[AI Agent]] that drives a real browser, writes tests, and opens pull requests.
 
 - **Package:** [`plum-e2e` on npm](https://www.npmjs.com/package/plum-e2e)
 - **Source:** <https://github.com/silverlunah/plum>
@@ -37,6 +37,7 @@ Each project picks **Playwright or Cucumber** when it is created, and that choic
 | [[Reports and Session Replay\|Reports-and-Session-Replay]] | The report page, DOM session replay, the step rail, the element inspector, export |
 | [[Retrying Flaky Tests\|Retrying-Flaky-Tests]] | The max-retries setting, how retries work per framework, the flaky badge |
 | [[Integrations]] | Discord & Slack webhooks, the REST trigger endpoint for CI |
+| [[AI Agent]] | Connecting Claude/OpenAI + GitHub, starting a session, the sandbox, AI Analyze on a report |
 | [[API & MCP\|MCP-Integration]] | Minting a key, using it for CI or an MCP client, the tools, `(MCP)` attribution |
 | [[Activity Logs\|Activity-Logs]] | The audit feed, MCP attribution, retention |
 | [[Backup]] | Instance-level database backup, the schedule, an S3-compatible target |

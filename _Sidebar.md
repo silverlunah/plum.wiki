@@ -18,6 +18,7 @@
 - [[Reports and Session Replay|Reports-and-Session-Replay]]
 - [[Retrying Flaky Tests|Retrying-Flaky-Tests]]
 - [[Integrations]]
+- [[AI Agent]]
 - [[API & MCP|MCP-Integration]]
 - [[Activity Logs|Activity-Logs]]
 - [[Backup]]

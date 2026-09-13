@@ -1,5 +1,9 @@
 # Integrations
 
+## AI agent & GitHub
+
+Connecting an AI provider (Claude/OpenAI) and a GitHub token unlocks the [[AI Agent]] — a chat agent that drives a real browser, writes tests, and opens pull requests. Both live in **Settings → Integrations**, alongside Discord/Slack below.
+
 ## Discord & Slack notifications
 
 **Settings → Integrations** (owner, or an admin on the project) holds a webhook URL for each. Leave a field blank to disable that channel.
