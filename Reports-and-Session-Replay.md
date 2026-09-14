@@ -18,6 +18,10 @@ Every automated run finishes into **one report**, whatever triggered it — the 
 
 **Export** a report as CSV or as JSON from the report page.
 
+## Failure screenshots
+
+A screenshot taken at the moment a scenario failed shows next to it on the report page — click to enlarge. If the file is missing (an old report, or one whose screenshot was deleted), the report still renders fine; the screenshot element just doesn't appear. This is also what an [[AI Analysis|AI-Agent]] sees when it investigates a failing report — a real image, not just the error text.
+
 ## Session replay
 
 Plum records the **page itself** as the test runs — the DOM at every moment via [rrweb](https://github.com/rrweb-io/rrweb), not a screen capture. Open a scenario's **Replay** to:
@@ -43,4 +47,4 @@ While a run is still going, open it from the run bar to watch the browser viewpo
 
 ## Retention
 
-Old reports are pruned on a schedule (report retention runs on the server). Reports are **not** included in a [[backup|Backup]] by default because of their size — enable "Include reports" in Settings → Backup, or `pg_dump` the Postgres volume, to keep report history.
+Old reports are pruned on a schedule (report retention runs on the server). Reports, recordings and screenshots are **never** included in a [[backup|Backup]] — `pg_dump` the Postgres volume (plus `data/screenshots/`) if you need to keep report history.

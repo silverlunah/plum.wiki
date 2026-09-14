@@ -19,6 +19,7 @@ The owner is an **implicit member of every project** — it never needs to be ad
 - **Settings → Organization / Runners / Backup, and creating or deleting projects** — owner only. An admin's reach stops at its assigned projects.
 - **Settings → Users** — the owner gets the full page (add, remove, change roles, auto-logout). An admin gets a cut-down version: the list of `user`s with a **Reset password** action, nothing else.
 - **Recording a manual result, claiming a case in a test run** — any member.
+- **Running an [[AI Analysis|AI-Agent]] and opening its fix PR** — any member with access to the project. Connecting the AI provider keys and the GitHub token themselves stays owner-only (Settings → Integrations).
 
 ## Per-project membership
 

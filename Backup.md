@@ -12,7 +12,7 @@ Plum can export the whole instance to a single JSON file, on demand or on a sche
 - Runner definitions, without the live node token — nodes re-issue one on the next `plum node start`
 - Schedules (cron jobs)
 
-**Not included by default:** reports and their session recordings — they're large. Tick **"Include reports & recordings"** to add them, or `pg_dump` the Postgres volume for a full physical backup.
+**Never included:** reports, their session recordings, and failure screenshots — they're large, and there's no toggle to add them. `pg_dump` the Postgres volume (plus the `data/screenshots/` folder) for a full physical backup that does include report history.
 
 **Also keep the `data/` folder** beside `docker-compose.yml`. It holds `.plum-jwt-secret` and `.plum-node-secret`, and neither is in the database dump. Lose the first and every session is invalidated on the next start; lose the second and nodes can no longer re-register. Both are regenerated silently, so a restore that skips `data/` looks fine until people are logged out.
 
